@@ -258,9 +258,10 @@ class PyTickerSymbols(metaclass=Singleton):
 
     def get_stocks_by_index(self, index: Optional[str]) -> Iterator[Dict[str, Any]]:
         """
-        Returns a list with stocks who belongs to given index.
+        Iterate over the stocks that belong to the given index.
+        Wrap the return value in ``list()`` to collect the stocks in a list.
         :param index: name of index
-        :return: list of stocks
+        :return: iterator of stocks, empty when the index is unknown or None
         """
         if not isinstance(index, str):
             return iter([])
