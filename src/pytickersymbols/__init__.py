@@ -259,7 +259,7 @@ class PyTickerSymbols(metaclass=Singleton):
     def get_stocks_by_index(self, index: Optional[str]) -> Iterator[Dict[str, Any]]:
         """
         Returns a list with stocks who belongs to given index.
-        :param index: name of index. SMI is an alias for Switzerland 20.
+        :param index: name of index
         :return: list of stocks
         """
         if not isinstance(index, str):
