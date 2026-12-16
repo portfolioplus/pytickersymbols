@@ -257,7 +257,8 @@ class PyTickerSymbols(metaclass=Singleton):
             yield country
 
     def get_stocks_by_index(self, index: Optional[str]) -> Iterator[Dict[str, Any]]:
-        """Iterate over stocks in the given index.
+        """
+        Iterate over stocks in the given index.
 
         Use ``list()`` to collect the stocks.
 
