@@ -257,11 +257,12 @@ class PyTickerSymbols(metaclass=Singleton):
             yield country
 
     def get_stocks_by_index(self, index: Optional[str]) -> Iterator[Dict[str, Any]]:
-        """
-        Iterate over the stocks that belong to the given index.
-        Wrap the return value in ``list()`` to collect the stocks in a list.
-        :param index: name of index
-        :return: iterator of stocks, empty when the index is unknown or None
+        """Iterate over stocks in the given index.
+
+        Use ``list()`` to collect the stocks.
+
+        :param index: Name of the index.
+        :return: A stock iterator. Unknown indices and ``None`` yield no stocks.
         """
         if not isinstance(index, str):
             return iter([])

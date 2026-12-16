@@ -45,7 +45,7 @@ indices = stock_data.get_all_indices()
 industries = stock_data.get_all_industries()
 ```
 
-Use `get_stocks_by_index()` to iterate over the stocks in an index. Wrap the result in `list()` to collect the stocks in a list.
+`get_stocks_by_index()` returns an iterator. Use `list()` to collect the stocks.
 
 ```python
 from pytickersymbols import PyTickerSymbols
