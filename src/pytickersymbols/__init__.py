@@ -264,7 +264,7 @@ class PyTickerSymbols(metaclass=Singleton):
         """
         if not isinstance(index, str):
             return iter([])
-        index_data = self.__indices.get(index)
+        index_data = self.__get_index_data(index)
         if index_data:
             return iter(index_data.get('companies', []))
         return iter([])
@@ -372,8 +372,13 @@ class PyTickerSymbols(metaclass=Singleton):
         :param index_name: name of index
         :return: yahoo symbol
         """
-        index_data = self.__indices.get(index_name)
+        index_data = self.__get_index_data(index_name)
         return index_data.get('yahoo') if index_data else None
+
+    def __get_index_data(self, index_name: str) -> Optional[Dict[str, Any]]:
+        if index_name == 'SMI' and index_name not in self.__indices:
+            index_name = Statics.Indices.CH_20
+        return self.__indices.get(index_name)
 
     @staticmethod
     def __filter_data(stocks: Iterable[Dict[str, Any]], google: bool, yahoo: bool) -> List[List[str]]:

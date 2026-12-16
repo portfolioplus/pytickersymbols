@@ -436,6 +436,13 @@ class TestLib(unittest.TestCase):
         swi = stock_data.index_to_yahoo_symbol('Switzerland 20')
         self.assertEqual('^SSMI', swi)
 
+    def test_smi_index_alias(self):
+        stock_data = PyTickerSymbols()
+        stocks = list(stock_data.get_stocks_by_index('SMI'))
+        self.assertTrue(stocks)
+        self.assertEqual(stocks, list(stock_data.get_stocks_by_index('Switzerland 20')))
+        self.assertEqual('^SSMI', stock_data.index_to_yahoo_symbol('SMI'))
+
     @pytest.mark.skipif(
         os.environ.get('SKIP_TEST_UNIQUE_TICKER_SYMBOLS') == 'true',
         reason="Test skipped due to SKIP_TEST_UNIQUE_TICKER_SYMBOLS environment variable"

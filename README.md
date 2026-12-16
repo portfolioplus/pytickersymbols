@@ -24,7 +24,7 @@ pytickersymbols provides access to google and yahoo ticker symbols for all stock
 - [x] S&P 500
 - [x] S&P 600
 - [x] SDAX
-- [x] Switzerland 20
+- [x] Switzerland 20 (also available as `SMI`)
 - [x] TECDAX
 ## install
 
